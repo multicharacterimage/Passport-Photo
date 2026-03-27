@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Passport Photo Maker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Passport Photo Maker</h1>
+      <p>Private, client-side passport photo editor and A4 sheet generator.</p>
+    </header>
+
+    <section class="stepper" id="stepper"></section>
+
+    <section class="layout">
+      <aside class="panel controls">
+        <div class="controls-nav">
+          <button id="backBtn">Back</button>
+          <button id="nextBtn">Next</button>
+          <button id="resetBtn" class="danger">Start Over</button>
+        </div>
+
+        <div class="control-step" data-step="0">
+          <h2>1) Upload Image</h2>
+          <div id="dropZone" class="drop-zone">
+            <p>Drag & drop JPG / PNG / JPEG / WEBP (max 10MB)</p>
+            <button id="pickFileBtn">Choose File</button>
+            <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+          </div>
+          <p id="uploadStatus" class="hint"></p>
+        </div>
+
+        <div class="control-step" data-step="1">
+          <h2>2) Photo Size</h2>
+          <label>Preset Size
+            <select id="sizePreset">
+              <option value="34x45">3.4 cm × 4.5 cm (Passport)</option>
+              <option value="51x51">5.1 cm × 5.1 cm (Visa)</option>
+            </select>
+          </label>
+          <p class="hint">Preview updates instantly.</p>
+        </div>
+
+        <div class="control-step" data-step="2">
+          <h2>3) Background Removal</h2>
+          <button id="removeBgBtn">Remove Background (Offline)</button>
+          <p class="hint">Corner-based segmentation with feathered edge refinement.</p>
+        </div>
+
+        <div class="control-step" data-step="3">
+          <h2>4) Background Color</h2>
+          <label>Custom Color <input id="bgColor" type="color" value="#ffffff" /></label>
+          <div class="swatches">
+            <button class="swatch" data-color="#ffffff" style="--c:#ffffff">White</button>
+            <button class="swatch" data-color="#d7ebff" style="--c:#d7ebff">Light Blue</button>
+            <button class="swatch" data-color="#d9d9d9" style="--c:#d9d9d9">Grey</button>
+            <button class="swatch" data-color="#efb3b3" style="--c:#efb3b3">Red</button>
+          </div>
+        </div>
+
+        <div class="control-step" data-step="4">
+          <h2>5) Text Overlay</h2>
+          <label>Name <input id="nameText" type="text" placeholder="Full Name" /></label>
+          <label>Date <input id="dateText" type="date" /></label>
+          <label>Font Size <input id="fontSize" type="range" min="4" max="12" value="8" /></label>
+          <label>Placement
+            <select id="textPlacement">
+              <option value="overlay">Overlay Text</option>
+              <option value="whitespace">White Space Text (Below)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="control-step" data-step="5">
+          <h2>6) Enhance</h2>
+          <label>Brightness <input id="brightness" type="range" min="50" max="150" value="100" /></label>
+          <label>Contrast <input id="contrast" type="range" min="50" max="150" value="100" /></label>
+          <label>Saturation <input id="saturation" type="range" min="50" max="150" value="100" /></label>
+          <label>Sharpness <input id="sharpness" type="range" min="0" max="2" step="0.1" value="0" /></label>
+          <div class="row">
+            <button id="autoEnhanceBtn">Auto Enhance</button>
+            <button id="resetEnhanceBtn">Reset</button>
+          </div>
+          <div class="row">
+            <button id="rotateLeft">Rotate Left</button>
+            <button id="rotateRight">Rotate Right</button>
+          </div>
+          <div class="row">
+            <button id="flipX">Flip Horizontal</button>
+            <button id="flipY">Flip Vertical</button>
+          </div>
+          <div class="row">
+            <button id="zoomIn">Zoom In</button>
+            <button id="zoomOut">Zoom Out</button>
+          </div>
+        </div>
+
+        <div class="control-step" data-step="6">
+          <h2>7–8) A4 Sheet + Cut Marks</h2>
+          <label>Number of Photos <input id="photoCount" type="number" min="1" max="36" value="8" /></label>
+          <label>Top Margin (px) <input id="topMargin" type="range" min="0" max="120" value="24" /></label>
+          <label>Alignment
+            <select id="alignMode">
+              <option value="left">Left</option>
+              <option value="right">Right</option>
+            </select>
+          </label>
+          <label>Orientation
+            <select id="orientation">
+              <option value="portrait">Portrait</option>
+              <option value="landscape">Landscape</option>
+            </select>
+          </label>
+          <label class="inline"><input id="cutMarks" type="checkbox" checked /> Show cut marks</label>
+        </div>
+
+        <div class="control-step" data-step="7">
+          <h2>9–10) Preview + Download</h2>
+          <div class="row">
+            <button id="downloadSingle">Download Single (PNG)</button>
+            <button id="downloadA4Png">Download A4 PNG</button>
+          </div>
+          <div class="row">
+            <button id="downloadA4Jpeg">Download A4 JPEG</button>
+            <button id="downloadA4Pdf">Download A4 PDF</button>
+          </div>
+        </div>
+      </aside>
+
+      <section class="panel preview">
+        <h2>Live Preview</h2>
+        <div class="split">
+          <div>
+            <h3>Edited Photo</h3>
+            <canvas id="photoCanvas" width="480" height="640"></canvas>
+          </div>
+          <div>
+            <h3>A4 Output</h3>
+            <canvas id="a4Canvas" width="794" height="1123"></canvas>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
